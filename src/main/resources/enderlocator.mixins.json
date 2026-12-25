@@ -1,0 +1,20 @@
+{
+  "required": true,
+  "package": "com.minecraftermc.enderlocator.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "chorusFruit",
+    "endCrystal",
+    "enderchestMixin",
+    "enderman",
+    "enderPearl",
+    "endPortalMixin",
+    "eyeOfEnder"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  }
+}

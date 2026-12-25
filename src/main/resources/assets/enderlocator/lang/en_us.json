@@ -1,0 +1,15 @@
+{
+  "itemGroup.enderlocator": "Ender Locator",
+  "item.enderlocator.ender_locator": "Ender Locator",
+  "item.enderlocator.ender_dust": "End Portal Frame Dust",
+  "item.enderlocator.metal_brush": "Metal Brush",
+  "item.enderlocator.diamond_metal_brush": "Diamond Metal Brush",
+
+  "enderlocator.configuration.title": "Ender Locator Configs",
+  "enderlocator.configuration.section.enderlocator.common.toml": "Ender Locator Configs",
+  "enderlocator.configuration.section.enderlocator.common.toml.title": "Ender Locator Configs",
+  "enderlocator.configuration.items": "Item List",
+  "enderlocator.configuration.logDirtBlock": "Log Dirt Block",
+  "enderlocator.configuration.magicNumberIntroduction": "Magic Number Text",
+  "enderlocator.configuration.magicNumber": "Magic Number"
+}
