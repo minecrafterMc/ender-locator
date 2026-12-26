@@ -1,6 +1,6 @@
 {
   "required": true,
-  "package": "com.minecraftermc.enderlocator.mixin",
+  "package": "com.minecraftermc.enderlocator.mixin.vanilla",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "chorusFruit",

@@ -31,6 +31,10 @@ repositories {
     maven {
         url "https://cursemaven.com"
     }
+    maven {
+        name = "Modrinth"
+        url = "https://api.modrinth.com/maven"
+    }
 }
 base {
     archivesName = mod_id
@@ -141,6 +145,9 @@ dependencies {
     // http://www.gradle.org/docs/current/userguide/dependency_management.html
     implementation "curse.maven:ender-245174:6159037"
     implementation "curse.maven:codechickenlib-242818:10539768"
+    implementation "maven.modrinth:VQhDBNs8:o6wxxkpj"
+    implementation "maven.modrinth:XxWD5pD3:7Ac6mXbf"
+    implementation "maven.modrinth:Ck4E7v7R:QeYKsstN"
 }
 
 // This block of code expands all declared replace properties in the specified resource targets.

@@ -1,0 +1,15 @@
+{
+  "required": true,
+  "package": "com.minecraftermc.enderlocator.mixin.ae2",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "quantumLinkChamber",
+    "wirelessTerminal"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  }
+}

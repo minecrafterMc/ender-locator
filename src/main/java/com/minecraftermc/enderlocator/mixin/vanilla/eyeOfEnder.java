@@ -1,8 +1,6 @@
-package com.minecraftermc.enderlocator.mixin;
+package com.minecraftermc.enderlocator.mixin.vanilla;
 
-import com.minecraftermc.enderlocator.EnderLocator;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.entity.projectile.EyeOfEnder;
 import net.minecraft.world.item.EnderEyeItem;
 import net.minecraft.world.item.context.UseOnContext;
 import org.spongepowered.asm.mixin.Mixin;

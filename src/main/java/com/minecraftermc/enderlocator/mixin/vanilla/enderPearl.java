@@ -1,4 +1,4 @@
-package com.minecraftermc.enderlocator.mixin;
+package com.minecraftermc.enderlocator.mixin.vanilla;
 
 import net.minecraft.world.entity.projectile.ThrownEnderpearl;
 import net.minecraft.world.phys.HitResult;
