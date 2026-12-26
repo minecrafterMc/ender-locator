@@ -97,7 +97,7 @@ public class spacetimeInstability extends SavedData {
         return instability.getStability(position);
     }
     public void destabilize(Vec3 position, int amount){
-        String squareId = getSquareX((int)position.x) + "-" + getSquareZ((int)position.z);
+        String squareId = getSquareX(position.x) + "-" + getSquareZ(position.z);
         if (!stability.containsKey(squareId)){
             initSquare(squareId);
         }
@@ -121,17 +121,17 @@ public class spacetimeInstability extends SavedData {
         stability.put(id, Mth.nextInt(RandomSource.create(),400,800));
         setDirty();
     }
-    public static int getSquareX(int x){
-        if (x < 0)
-            return (x - (x % squareSize)) / squareSize - 1;
+    public static int getSquareX(double x){
+        if (x < 0.0)
+            return (int)(x - (x % squareSize)) / squareSize - 1;
         else
-            return (x - (x % squareSize)) / squareSize + 1;
+            return (int)(x - (x % squareSize)) / squareSize + 1;
     }
-    public static int getSquareZ(int z){
-        if (z < 0)
-            return (z - (z % squareSize)) / squareSize - 1;
+    public static int getSquareZ(double z){
+        if (z < 0.0)
+            return (int)(z - (z % squareSize)) / squareSize - 1;
         else
-            return (z - (z % squareSize)) / squareSize + 1;
+            return (int)(z - (z % squareSize)) / squareSize + 1;
     }
 
 }

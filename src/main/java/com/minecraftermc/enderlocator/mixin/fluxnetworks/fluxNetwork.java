@@ -14,7 +14,7 @@ import sonar.fluxnetworks.common.device.TileFluxDevice;
 @Mixin(TileFluxDevice.class)
 public class fluxNetwork {
     @Unique
-    private static final long RFInterval = 1000000;
+    private static final long RFInterval = 500000;
     private long PassedRF = 0;
     @Inject(method = "onServerTick", at = @At(value = "HEAD"))
     private void onEndServerTick(CallbackInfo ci){

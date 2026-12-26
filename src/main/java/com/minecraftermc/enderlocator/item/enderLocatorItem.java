@@ -35,13 +35,13 @@ public class enderLocatorItem extends Item {
         }
         return InteractionResultHolder.success(player.getItemInHand(usedHand));
     }
-    public static int getSquareCoordinates(int x){
-        return x - (x % spacetimeInstability.squareSize);
+    public static int getSquareCoordinates(double x){
+        return (int) (x - (x % spacetimeInstability.squareSize));
     }
-    public static int getSquareCoordinates(int x,int additional){
-        if (x > 0)
-            return x - (x % spacetimeInstability.squareSize) + additional * spacetimeInstability.squareSize;
+    public static int getSquareCoordinates(double x,int additional){
+        if (x > 0.0)
+            return (int) (x - (x % spacetimeInstability.squareSize) + additional * spacetimeInstability.squareSize);
         else
-            return x - (x % spacetimeInstability.squareSize) - additional * spacetimeInstability.squareSize;
+            return (int) (x - (x % spacetimeInstability.squareSize) - additional * spacetimeInstability.squareSize);
     }
 }

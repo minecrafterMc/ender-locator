@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "package": "com.minecraftermc.enderlocator.mixin.elevatormod",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "teleportPacket"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  }
+}
