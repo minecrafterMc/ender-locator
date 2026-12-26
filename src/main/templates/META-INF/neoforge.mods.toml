@@ -61,6 +61,10 @@ requiredMods = ["enderstorage"]
 [[mixins]]
 config="${mod_id}.ae2.mixins.json"
 requiredMods = ["ae2"]
+
+[[mixins]]
+config="${mod_id}.aerowarptics.mixins.json"
+requiredMods = ["aerowarptics"]
 # The [[accessTransformers]] block allows you to declare where your AT file is.
 # If this block is omitted, a fallback attempt will be made to load an AT from META-INF/accesstransformer.cfg
 #[[accessTransformers]]
