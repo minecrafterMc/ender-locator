@@ -150,6 +150,10 @@ dependencies {
     implementation "curse.maven:aeronautics-676721:9711672"
     implementation "curse.maven:sable-1312371:9043865"
     implementation "curse.maven:aerowarptics-1659672:8787426"
+    implementation "curse.maven:tinkers-1809650:10596214"
+    implementation "curse.maven:mantle-1809664:10422731"
+    implementation "curse.maven:fluxnetworks-248020:6089446"
+
     implementation "maven.modrinth:VQhDBNs8:o6wxxkpj"
     implementation "maven.modrinth:XxWD5pD3:7Ac6mXbf"
     implementation "maven.modrinth:Ck4E7v7R:QeYKsstN"

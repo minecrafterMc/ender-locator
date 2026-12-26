@@ -1,0 +1,16 @@
+{
+  "required": true,
+  "package": "com.minecraftermc.enderlocator.mixin.tinkers",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "clearCastingBlock",
+    "enderPearlArrow",
+    "slingTeleportModule"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  }
+}

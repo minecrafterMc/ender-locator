@@ -1,0 +1,15 @@
+{
+  "required": true,
+  "package": "com.minecraftermc.enderlocator.mixin.fluxnetworks",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "fluxNetwork",
+    "tileFluxDeviceAccessor"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  }
+}
