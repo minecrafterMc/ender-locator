@@ -3,7 +3,8 @@
   "package": "com.minecraftermc.enderlocator.mixin.enderstorage",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
-    "enderchest"
+    "enderchest",
+    "enderPouch"
   ],
   "injectors": {
     "defaultRequire": 1
