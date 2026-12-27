@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "package": "com.minecraftermc.enderlocator.mixin.waystones",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "entityTeleportResult"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  }
+}

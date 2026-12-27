@@ -9,6 +9,7 @@
     "enderman",
     "enderPearl",
     "endPortalMixin",
+    "entity",
     "eyeOfEnder"
   ],
   "injectors": {

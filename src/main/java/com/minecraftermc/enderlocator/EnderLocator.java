@@ -3,6 +3,7 @@ package com.minecraftermc.enderlocator;
 import com.minecraftermc.enderlocator.item.enderDust;
 import com.minecraftermc.enderlocator.item.enderDustCollector;
 import com.minecraftermc.enderlocator.item.enderLocatorItem;
+import com.minecraftermc.enderlocator.item.sunArtifact;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.component.Tool;
 import org.slf4j.Logger;
@@ -60,6 +61,7 @@ public class EnderLocator {
     public static final DeferredItem<Item> ENDER_DUST_COLLECTOR = ITEMS.registerItem("metal_brush", enderDustCollector::new, new Item.Properties().durability(8));
     public static final DeferredItem<Item> DIAMOND_ENDER_DUST_COLLECTOR = ITEMS.registerItem("diamond_metal_brush", enderDustCollector::new, new Item.Properties().durability(512));
     public static final DeferredItem<Item> ENDER_DUST = ITEMS.registerItem("ender_dust", enderDust::new ,new Item.Properties());
+    public static final DeferredItem<Item> SUN_ARTIFACT = ITEMS.registerItem("sun_artifact", sunArtifact::new ,new Item.Properties());
 
     // Creates a creative tab with the id "enderlocator:example_tab" for the example item, that is placed after the combat tab
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> ENDER_LOCATOR_TAB = CREATIVE_MODE_TABS.register("ender_locator_tab", () -> CreativeModeTab.builder()
@@ -71,7 +73,7 @@ public class EnderLocator {
                 output.accept(ENDER_DUST_COLLECTOR.get());
                 output.accept(DIAMOND_ENDER_DUST_COLLECTOR.get());
                 output.accept(ENDER_DUST.get());
-                output.accept(ENDER_LOCATOR_BLOCK_ITEM.get());
+                output.accept(SUN_ARTIFACT.get());
             }).build());
 
     // The constructor for the mod class is the first code that is run when your mod is loaded.
