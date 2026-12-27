@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "show_notification": true,
+  "category": "equipment",
+  "pattern": [
+    " e ",
+    "dad",
+    " g "
+  ],
+  "key": {
+    "g": {
+      "item": "minecraft:gold_ingot"
+    },
+    "d": {
+      "item": "enderlocator:ender_dust"
+    },
+    "a": {
+      "item": "enderlocator:destroyed_sun_artifact"
+    },
+    "e": {
+      "item": "minecraft:ender_eye"
+    }
+  },
+  "result": {
+    "id": "enderlocator:sun_artifact"
+  }
+}

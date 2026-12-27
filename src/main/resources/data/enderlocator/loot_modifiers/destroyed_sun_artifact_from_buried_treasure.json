@@ -1,0 +1,10 @@
+{
+  "type": "enderlocator:add_item",
+  "conditions": [
+    {
+      "condition": "neoforge:loot_table_id",
+      "loot_table_id": "minecraft:chests/buried_treasure"
+    }
+  ],
+  "item": "enderlocator:destroyed_sun_artifact"
+}

@@ -1,0 +1,23 @@
+package com.minecraftermc.enderlocator.loot;
+
+import com.mojang.serialization.MapCodec;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.common.loot.IGlobalLootModifier;
+import net.neoforged.neoforge.common.loot.LootModifier;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
+import net.neoforged.neoforge.registries.NeoForgeRegistries;
+
+import com.minecraftermc.enderlocator.EnderLocator;
+
+import java.util.function.Supplier;
+
+public class ModLootModifiers {
+    public static final DeferredRegister<MapCodec<? extends IGlobalLootModifier>> LOOT_MODIFIERS =
+            DeferredRegister.create(NeoForgeRegistries.Keys.GLOBAL_LOOT_MODIFIER_SERIALIZERS, EnderLocator.MODID);
+    public static final Supplier<MapCodec<? extends IGlobalLootModifier>> ADD_ITEM =  LOOT_MODIFIERS.register("add_item", () -> AddItemModifier.CODEC);
+
+    public static void register(IEventBus eventBus){
+        LOOT_MODIFIERS.register(eventBus);
+    }
+}

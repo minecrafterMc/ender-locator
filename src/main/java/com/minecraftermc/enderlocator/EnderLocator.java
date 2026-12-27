@@ -4,8 +4,14 @@ import com.minecraftermc.enderlocator.item.enderDust;
 import com.minecraftermc.enderlocator.item.enderDustCollector;
 import com.minecraftermc.enderlocator.item.enderLocatorItem;
 import com.minecraftermc.enderlocator.item.sunArtifact;
+import com.minecraftermc.enderlocator.loot.AddItemModifier;
+import com.minecraftermc.enderlocator.loot.ModLootModifiers;
+import com.mojang.serialization.MapCodec;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.component.Tool;
+import net.neoforged.neoforge.common.loot.IGlobalLootModifier;
+import net.neoforged.neoforge.common.loot.LootModifier;
+import net.neoforged.neoforge.registries.*;
 import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
@@ -32,10 +38,6 @@ import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.event.server.ServerStartingEvent;
-import net.neoforged.neoforge.registries.DeferredBlock;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredItem;
-import net.neoforged.neoforge.registries.DeferredRegister;
 
 // The value here should match an entry in the META-INF/neoforge.mods.toml file
 @Mod(EnderLocator.MODID)
@@ -51,6 +53,7 @@ public class EnderLocator {
     // Create a Deferred Register to hold CreativeModeTabs which will all be registered under the "enderlocator" namespace
     public static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MODID);
 
+
     // Creates a new Block with the id "enderlocator:example_block", combining the namespace and path
     public static final DeferredBlock<Block> ENDER_LOCATOR_BLOCK = BLOCKS.registerSimpleBlock("ender_locator_block", BlockBehaviour.Properties.of().mapColor(MapColor.STONE));
     // Creates a new BlockItem with the id "enderlocator:example_block", combining the namespace and path
@@ -61,7 +64,9 @@ public class EnderLocator {
     public static final DeferredItem<Item> ENDER_DUST_COLLECTOR = ITEMS.registerItem("metal_brush", enderDustCollector::new, new Item.Properties().durability(8));
     public static final DeferredItem<Item> DIAMOND_ENDER_DUST_COLLECTOR = ITEMS.registerItem("diamond_metal_brush", enderDustCollector::new, new Item.Properties().durability(512));
     public static final DeferredItem<Item> ENDER_DUST = ITEMS.registerItem("ender_dust", enderDust::new ,new Item.Properties());
-    public static final DeferredItem<Item> SUN_ARTIFACT = ITEMS.registerItem("sun_artifact", sunArtifact::new ,new Item.Properties());
+    public static final DeferredItem<Item> SUN_ARTIFACT = ITEMS.registerItem("sun_artifact", sunArtifact::new ,new Item.Properties().stacksTo(1));
+    public static final DeferredItem<Item> DESTROYED_SUN_ARTIFACT = ITEMS.registerSimpleItem("destroyed_sun_artifact",new Item.Properties().stacksTo(1));
+
 
     // Creates a creative tab with the id "enderlocator:example_tab" for the example item, that is placed after the combat tab
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> ENDER_LOCATOR_TAB = CREATIVE_MODE_TABS.register("ender_locator_tab", () -> CreativeModeTab.builder()
@@ -73,6 +78,7 @@ public class EnderLocator {
                 output.accept(ENDER_DUST_COLLECTOR.get());
                 output.accept(DIAMOND_ENDER_DUST_COLLECTOR.get());
                 output.accept(ENDER_DUST.get());
+                output.accept(DESTROYED_SUN_ARTIFACT.get());
                 output.accept(SUN_ARTIFACT.get());
             }).build());
 
@@ -96,7 +102,7 @@ public class EnderLocator {
 
         // Register the item to a creative tab
         modEventBus.addListener(this::addCreative);
-
+        ModLootModifiers.register(modEventBus);
         // Register our mod's ModConfigSpec so that FML can create and load the config file for us
         modContainer.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
     }

@@ -1,6 +1,7 @@
 package com.minecraftermc.enderlocator.item;
 
 import com.minecraftermc.enderlocator.EnderLocator;
+import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
@@ -11,8 +12,12 @@ import net.minecraft.world.entity.projectile.ThrownEnderpearl;
 import net.minecraft.world.item.BrushItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 import com.minecraftermc.enderlocator.spacetimeInstability;
+
+import java.util.List;
+
 public class enderLocatorItem extends Item {
     public enderLocatorItem(Properties properties) {
         super(properties);
@@ -43,5 +48,13 @@ public class enderLocatorItem extends Item {
             return (int) (x - (x % spacetimeInstability.squareSize) + additional * spacetimeInstability.squareSize);
         else
             return (int) (x - (x % spacetimeInstability.squareSize) - additional * spacetimeInstability.squareSize);
+    }
+    @Override
+    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltipComponents, TooltipFlag tooltipFlag) {
+        if (Screen.hasShiftDown())
+            tooltipComponents.add(Component.translatable("tooltip.enderlocator.ender_locator"));
+        else
+            tooltipComponents.add(Component.translatable("tooltip.enderlocator.pressShift"));
+        super.appendHoverText(stack, context, tooltipComponents, tooltipFlag);
     }
 }

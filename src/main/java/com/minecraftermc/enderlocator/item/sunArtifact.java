@@ -1,10 +1,15 @@
 package com.minecraftermc.enderlocator.item;
 
-import com.minecraftermc.enderlocator.EnderLocator;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.item.ItemEntity;
-import net.minecraft.world.item.Item;
 import com.minecraftermc.enderlocator.spacetimeInstability;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
+
+import java.util.List;
+
 public class sunArtifact extends abstractWaterEventItem {
     public sunArtifact(Properties properties) {
         super(properties);
@@ -23,5 +28,14 @@ public class sunArtifact extends abstractWaterEventItem {
             }
         }
         return false;
+    }
+
+    @Override
+    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltipComponents, TooltipFlag tooltipFlag) {
+        if (Screen.hasShiftDown())
+            tooltipComponents.add(Component.translatable("tooltip.enderlocator.sun_artifact"));
+        else
+            tooltipComponents.add(Component.translatable("tooltip.enderlocator.pressShift"));
+        super.appendHoverText(stack, context, tooltipComponents, tooltipFlag);
     }
 }
