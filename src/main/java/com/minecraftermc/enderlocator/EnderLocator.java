@@ -4,11 +4,16 @@ import com.minecraftermc.enderlocator.item.enderDust;
 import com.minecraftermc.enderlocator.item.enderDustCollector;
 import com.minecraftermc.enderlocator.item.enderLocatorItem;
 import com.minecraftermc.enderlocator.item.sunArtifact;
+import com.minecraftermc.enderlocator.item.enderEnergySword;
+import com.minecraftermc.enderlocator.item.testBlockItem;
 import com.minecraftermc.enderlocator.loot.AddItemModifier;
 import com.minecraftermc.enderlocator.loot.ModLootModifiers;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.world.item.*;
 import net.minecraft.world.item.component.Tool;
+import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.loot.IGlobalLootModifier;
 import net.neoforged.neoforge.common.loot.LootModifier;
 import net.neoforged.neoforge.registries.*;
@@ -20,10 +25,6 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.food.FoodProperties;
-import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.item.CreativeModeTab;
-import net.minecraft.world.item.CreativeModeTabs;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -57,8 +58,8 @@ public class EnderLocator {
     // Creates a new Block with the id "enderlocator:example_block", combining the namespace and path
     public static final DeferredBlock<Block> ENDER_LOCATOR_BLOCK = BLOCKS.registerSimpleBlock("ender_locator_block", BlockBehaviour.Properties.of().mapColor(MapColor.STONE));
     // Creates a new BlockItem with the id "enderlocator:example_block", combining the namespace and path
-    public static final DeferredItem<BlockItem> ENDER_LOCATOR_BLOCK_ITEM = ITEMS.registerSimpleBlockItem("ender_locator_block", ENDER_LOCATOR_BLOCK);
-
+    //public static final DeferredItem<BlockItem> ENDER_LOCATOR_BLOCK_ITEM = ITEMS.registerItem("ender_locator_block", () -> new testBlockItem(ENDER_LOCATOR_BLOCK.get(),new Item.Properties()), );
+    public static final DeferredItem<BlockItem> ENDER_LOCATOR_BLOCK_ITEM = ITEMS.register("ender_locator_block", () -> new testBlockItem(ENDER_LOCATOR_BLOCK.get(),new Item.Properties()));
     // Creates a new food item with the id "enderlocator:example_id", nutrition 1 and saturation 2
     public static final DeferredItem<Item> ENDER_LOCATOR = ITEMS.registerItem("ender_locator", enderLocatorItem::new, new Item.Properties().durability(8));
     public static final DeferredItem<Item> ENDER_DUST_COLLECTOR = ITEMS.registerItem("metal_brush", enderDustCollector::new, new Item.Properties().durability(8));
@@ -66,7 +67,16 @@ public class EnderLocator {
     public static final DeferredItem<Item> ENDER_DUST = ITEMS.registerItem("ender_dust", enderDust::new ,new Item.Properties());
     public static final DeferredItem<Item> SUN_ARTIFACT = ITEMS.registerItem("sun_artifact", sunArtifact::new ,new Item.Properties().stacksTo(1));
     public static final DeferredItem<Item> DESTROYED_SUN_ARTIFACT = ITEMS.registerSimpleItem("destroyed_sun_artifact",new Item.Properties().stacksTo(1));
+    public static final DeferredItem<Item> ENDER_ENERGY_SWORD = ITEMS.registerItem(
+            "ender_energy_sword",
+            enderEnergySword::new,
+                    new Item.Properties()
+                            .rarity(Rarity.EPIC)
+                            .durability(500)
+                            .component(DataComponents.TOOL, enderEnergySword.createToolProperties())
+                            .attributes(enderEnergySword.createAttributes())
 
+    );
 
     // Creates a creative tab with the id "enderlocator:example_tab" for the example item, that is placed after the combat tab
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> ENDER_LOCATOR_TAB = CREATIVE_MODE_TABS.register("ender_locator_tab", () -> CreativeModeTab.builder()
@@ -80,6 +90,7 @@ public class EnderLocator {
                 output.accept(ENDER_DUST.get());
                 output.accept(DESTROYED_SUN_ARTIFACT.get());
                 output.accept(SUN_ARTIFACT.get());
+                output.accept(ENDER_ENERGY_SWORD.get());
             }).build());
 
     // The constructor for the mod class is the first code that is run when your mod is loaded.
@@ -94,7 +105,6 @@ public class EnderLocator {
         ITEMS.register(modEventBus);
         // Register the Deferred Register to the mod event bus so tabs get registered
         CREATIVE_MODE_TABS.register(modEventBus);
-
         // Register ourselves for server and other game events we are interested in.
         // Note that this is necessary if and only if we want *this* class (EnderLocator) to respond directly to events.
         // Do not add this line if there are no @SubscribeEvent-annotated functions in this class, like onServerStarting() below.

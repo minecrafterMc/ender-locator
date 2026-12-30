@@ -6,11 +6,13 @@
   "item.enderlocator.diamond_metal_brush": "Diamond Metal Brush",
   "item.enderlocator.sun_artifact": "Sun Artifact",
   "item.enderlocator.destroyed_sun_artifact": "Ruined Sun Artifact",
+  "item.enderlocator.ender_energy_sword": "Ender Sword",
 
   "tooltip.enderlocator.sun_artifact": "Throw it into a body of water in an area with over 5000 §3ender energy§r to change the time of day",
   "tooltip.enderlocator.ender_dust": "Throw it into a body of water or destroy it to remove §3ender energy§r from the area",
   "tooltip.enderlocator.ender_locator": "Measures the amount of §3ender energy§r in the area",
   "tooltip.enderlocator.metal_brush": "Use this on an end portal frame to get §3end portal frame dust§r",
+  "tooltip.enderlocator.ender_energy_sword": "Deals more damage the more §3ender energy§r is in the area",
   "tooltip.enderlocator.pressShift": "press §6§lShift§r for more info",
 
   "enderlocator.configuration.title": "Ender Locator Configs",
